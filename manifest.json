@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Screen OCR",
+  "version": "1.0",
+  "permissions": ["activeTab", "scripting", "tabs"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Capture Text"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+    "js": ["tesseract.min.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["tesseract.min.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
